@@ -1,0 +1,74 @@
+name: Windows adapters
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          architecture: x64
+      - name: Compile plug-ins and run native tests
+        shell: pwsh
+        run: ./build.ps1
+      - name: Check installer and build archive
+        shell: pwsh
+        run: |
+          python -I -B tests/test_sync.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I -B tests/test_controls.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I -B tests/test_integration.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I -B tests/test_release.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I -B tools/release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CinemaMixer-Windows-x64
+          path: dist/*.zip
+          if-no-files-found: error
+
+  prerelease:
+    if: >-
+      github.repository == 'honinst/CinemaMixer' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.head_commit.message == 'Release CinemaMixer v0.1.0-alpha.4'
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: CinemaMixer-Windows-x64
+          path: release
+      - name: Publish the verified Windows alpha
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          zip=CinemaMixer-Windows-x64-0.1.0-alpha.4.zip
+          unzip -tq "$zip"
+          sha256sum "$zip" > "$zip.sha256"
+          cat "$zip.sha256"
+          gh release create v0.1.0-alpha.4 "$zip" "$zip.sha256" \
+            --target "$GITHUB_SHA" --prerelease \
+            --title 'CinemaMixer 0.1.0-alpha.4 for Windows' \
+            --notes 'Turn down music and effects without turning down dialogue. Download **CinemaMixer-Windows-x64-0.1.0-alpha.4.zip** below and extract it in full. Close your players, run **Setup.exe**, select the players you want and click **Enable in selected**. During playback, press **Ctrl+Alt+M**. This unsigned alpha requires Windows x64. Setup downloads the local model and dependencies on first use. See the [quick start and compatibility notes](https://github.com/honinst/CinemaMixer#quick-start).'
