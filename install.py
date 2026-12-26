@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 BASE = Path(__file__).resolve().parent
-VERSION = '0.1.0-alpha.4'
+VERSION = '0.1.0-alpha.5'
 sys.path[:0] = [str(BASE/'tools'), str(BASE/'players/directshow')]
 import runtime_files
 import settings

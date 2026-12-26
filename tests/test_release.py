@@ -100,6 +100,14 @@ class InstallerTests(unittest.TestCase):
                     for src in install.components(host, 'x64').values():
                         self.assertIn('CinemaMixer/'+src, names)
                 self.assertIn('CinemaMixer/Setup.exe', names)
+                self.assertIn('CinemaMixer/docs/PLAYERS.md', names)
+                for doc in ('README.md', 'README.ru.md', 'docs/PLAYERS.md'):
+                    page = z.read('CinemaMixer/' + doc).decode('utf8')
+                    pictures = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', page)
+                    self.assertTrue(pictures, doc)
+                    for picture in pictures:
+                        member = (Path(doc).parent / picture).as_posix()
+                        self.assertTrue(z.read('CinemaMixer/' + member).startswith(b'\x89PNG\r\n\x1a\n'))
                 self.assertEqual(len(names), len(set(names)))
                 self.assertEqual({n for n in names if n.endswith('.exe')},
                                  {'CinemaMixer/Setup.exe', 'CinemaMixer/bin/directshow/CinemaMixer.exe'})

@@ -46,7 +46,7 @@ jobs:
       github.repository == 'honinst/CinemaMixer' &&
       github.event_name == 'push' &&
       github.ref == 'refs/heads/main' &&
-      github.event.head_commit.message == 'Release CinemaMixer v0.1.0-alpha.4'
+      github.event.head_commit.message == 'Release CinemaMixer v0.1.0-alpha.5'
     needs: windows
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -64,11 +64,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          zip=CinemaMixer-Windows-x64-0.1.0-alpha.4.zip
+          zip=CinemaMixer-Windows-x64-0.1.0-alpha.5.zip
           unzip -tq "$zip"
           sha256sum "$zip" > "$zip.sha256"
           cat "$zip.sha256"
-          gh release create v0.1.0-alpha.4 "$zip" "$zip.sha256" \
+          gh release create v0.1.0-alpha.5 "$zip" "$zip.sha256" \
             --target "$GITHUB_SHA" --prerelease \
-            --title 'CinemaMixer 0.1.0-alpha.4 for Windows' \
-            --notes 'Turn down music and effects without turning down dialogue. Download **CinemaMixer-Windows-x64-0.1.0-alpha.4.zip** below and extract it in full. Close your players, run **Setup.exe**, select the players you want and click **Enable in selected**. During playback, press **Ctrl+Alt+M**. This unsigned alpha requires Windows x64. Setup downloads the local model and dependencies on first use. See the [quick start and compatibility notes](https://github.com/honinst/CinemaMixer#quick-start).'
+            --title 'CinemaMixer 0.1.0-alpha.5 for Windows' \
+            --notes 'This update fixes the missing **View → CinemaMixer** entry in VLC 3.0.24. [See the controls and screenshots for your player](https://github.com/honinst/CinemaMixer/blob/main/docs/PLAYERS.md). Download **CinemaMixer-Windows-x64-0.1.0-alpha.5.zip** below and extract it in full. Close your players, run **Setup.exe**, select your player and click **Enable in selected**. During playback press **Ctrl+Alt+M**. If VLC was already connected using alpha.4, [disable and re-enable VLC with the new Setup](https://github.com/honinst/CinemaMixer#updating-vlc). This unsigned alpha requires Windows x64 and local movie files. Setup downloads the model and dependencies on first use.'

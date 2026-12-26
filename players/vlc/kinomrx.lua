@@ -8,7 +8,8 @@ local saved=0
 local pending_until = 0
 local active = true
 local vals = {100,40,25}
-local lang = os.getenv("CINEMAMIXER_LANG")=="ru" and "ru" or "en"
+-- VLC 3 scans descriptors without the Lua os library. Read preferences on activation.
+local lang = "en"
 local strings = {
     en = {
         on="AI mixer", off="Original", enable="Enable AI",
@@ -171,7 +172,7 @@ local function setlevels(a,b,c)
     end
 end
 function descriptor()
-    return {title="CinemaMixer", shortdesc="CinemaMixer", version="0.4",
+    return {title="CinemaMixer", shortdesc="CinemaMixer", version="0.5",
             author="CinemaMixer contributors", description=strings[lang].description,
             capabilities={"input-listener"}}
 end
@@ -184,6 +185,7 @@ function input_changed()
     update()
 end
 function activate()
+    lang = os.getenv("CINEMAMIXER_LANG")=="ru" and "ru" or "en"
     bus=get_bus()
     dlg=vlc.dialog("CinemaMixer")
     local t=strings[lang]

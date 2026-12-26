@@ -1,5 +1,13 @@
 # Changes
 
+## 0.1.0-alpha.5
+
+- Fix a VLC 3.0.24 startup error that could hide CinemaMixer from the View
+  menu. The extension now reads the language setting when opened.
+- Add a [guide for all six players](docs/PLAYERS.md) with screenshots,
+  a listening test, shortcut keys and help with sync.
+- Include the guide and screenshots in the Windows archive.
+
 ## 0.1.0-alpha.4
 
 - English is the default for Setup, player controls, tray menus and on-screen

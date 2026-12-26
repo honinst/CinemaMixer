@@ -13,11 +13,16 @@
    copies. Do CPU-heavy playback tests one at a time. Try the default profile
    as well as the muted harness. Manually listen for sync after seeking and
    after a change of audio track.
-5. Update both language versions of the player table. Record any unsupported
+5. With a clean VLC 3.0.24 profile, open View and confirm CinemaMixer appears.
+   Start playback and open the extension. Change Music by 5 points, switch
+   to Original and back, and open Sync. Verify the level after Refresh.
+   VLC scans descriptors with a restricted Lua environment. A successful
+   audio playback test alone does not exercise extension discovery.
+6. Update both language versions of the player table. Record any unsupported
    format and any test that could not be completed.
-6. Inspect `git status`, `git diff --check` and the file list of the archive.
+7. Inspect `git status`, `git diff --check` and the file list of the archive.
    Never attach a player directory, the runtime cache, an A/B page from a
-   private film, or captured logs. The workflow also publishes the first
+   private film, or captured logs. The workflow also publishes the
    approved prerelease for the exact release commit subject on upstream main.
    Other commits only build and test. Review the release job before approving
    another version. It must never replace a previously published archive.

@@ -78,6 +78,26 @@ class IntegrationTests(unittest.TestCase):
             cm.enable(exe,None)
         self.assertEqual(conflict.read_bytes(), b'other')
 
+    def test_vlc_reconnect_after_update(self):
+        exe = self.player('vlc.exe')
+        ext = Path('players/vlc/kinomrx.lua')
+        installed = exe.parent/'lua/extensions/kinomrx.lua'
+        old = self.root/'old'
+        # The previous installer recorded the digest of its own extension.
+        for src in cfg.plugin_files('vlc', exe, 'x64', cfg.config('vlc', exe)).values():
+            if src:
+                (old/src).parent.mkdir(exist_ok=True, parents=True)
+                shutil.copyfile(ROOT/src, old/src)
+        (old/ext).write_bytes(b'-- previous extension')
+        with patch.object(cm, 'VERSION', '0.1.0-alpha.4'), patch.object(cm, 'BASE', old):
+            cm.enable(exe, None)
+        self.assertEqual(installed.read_bytes(), b'-- previous extension')
+        cm.disable(exe)
+        self.assertFalse(installed.exists())
+        cm.enable(exe, None)
+        self.assertEqual(installed.read_bytes(), (ROOT/ext).read_bytes())
+        cm.disable(exe)
+
     def test_vlc_preserve_later_edits(self):
         exe = self.player('vlc.exe')
         pref = self.roaming/'vlc/vlcrc'

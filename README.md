@@ -4,11 +4,22 @@ Adjust dialogue, music and sound effects separately while you watch a movie.
 CinemaMixer runs on your Windows PC and processes a few seconds of audio
 at a time. It works with your usual player and leaves the movie file untouched.
 
-**[Download CinemaMixer for Windows x64](https://github.com/honinst/CinemaMixer/releases/download/v0.1.0-alpha.4/CinemaMixer-Windows-x64-0.1.0-alpha.4.zip)** · [Supported players](#players) · [Build from source](#build-and-test) · [Russian guide](README.ru.md)
+**[Download CinemaMixer for Windows x64](https://github.com/honinst/CinemaMixer/releases/download/v0.1.0-alpha.5/CinemaMixer-Windows-x64-0.1.0-alpha.5.zip)** · [Where to find the mixer](#players) · [Build from source](#build-and-test) · [Russian guide](README.ru.md)
+
+**Try the same scene twice.** Start a local movie at 1×, press **Ctrl+Alt+M**
+and wait for **AI active**. Switch between **Original** and **Night**.
+Night keeps dialogue at 100% and turns music down to 40% and effects to 25%.
+Keep the player volume comfortable for the original soundtrack. You may hear
+it briefly at startup and after seeking.
+
+![CinemaMixer with Dialogue at 100%, Music at 40% and Effects at 25%. AI active appears below the sliders.](docs/images/mixer.png)
+
+*The shared Windows panel with Sync collapsed, shown with sample playback data.
+[See the controls in your player](docs/PLAYERS.md).*
 
 ## Quick start
 
-1. Close the players and extract **CinemaMixer-Windows-x64-0.1.0-alpha.4.zip**.
+1. Close the players and extract **CinemaMixer-Windows-x64-0.1.0-alpha.5.zip**.
 2. Open **Setup.exe**. Check the players you want, then click **Enable in selected**.
    Nothing is preselected. Use **Add player…** for portable programs the scan
    missed. Only select trusted, extracted players. Wait for each result.
@@ -23,32 +34,42 @@ access to python.org, PyPI, files.pythonhosted.org and Hugging Face unless the
 cache is populated. Downloads are pinned by SHA-256. Setup runs an inference
 test on synthetic noise. This alpha is unsigned. Use files you trust.
 
+### Updating VLC
+
+Version **0.1.0-alpha.5** fixes a missing **View → CinemaMixer** entry in
+VLC 3.0.24. If you enabled VLC with the alpha.4 installer, extract the new
+ZIP into a separate folder. Fully close VLC. In the new **Setup.exe**, select
+only that VLC installation and click **Disable in selected**. After it
+succeeds, check VLC again and click **Enable in selected**. Reopen VLC
+and check [the View menu](docs/PLAYERS.md#vlc). Leave other players enabled.
+Keep the old files until the update succeeds. Editing the Lua file by hand
+can prevent Setup from undoing the original installation.
+
 ## Players
+
+Start playback first. **Ctrl+Alt+M** opens the same Windows mixer in all six
+players. Select your player below to see how the controls look and try them
+on a scene with speech over music.
+
+| Player | Where to look during playback | What you will see |
+| --- | --- | --- |
+| [VLC](docs/PLAYERS.md#vlc) | **View → CinemaMixer** | Three rows of percentage buttons. **Sync → Slider** opens the Windows panel. |
+| [MPC-HC](docs/PLAYERS.md#mpc-hc) | **Play → Filters → CinemaMixer** | A filter page with three sliders and a **Sync** button. |
+| [MPC-BE](docs/PLAYERS.md#mpc-be) | **Play → Filters → CinemaMixer** | The same filter page. Some audio formats stay on Original. |
+| [PotPlayer](docs/PLAYERS.md#potplayer) | **Ctrl+Alt+M** or the CinemaMixer icon near the clock | A separate panel for the current movie. |
+| [mpv](docs/PLAYERS.md#mpv) | **Alt+M** for the overlay, **Alt+S** for sliders | Levels and shortcuts over the video, or the Windows panel. |
+| [mpv.net](docs/PLAYERS.md#mpvnet) | **Alt+M** for the overlay, **Alt+S** for sliders | The same overlay and shortcuts as mpv. |
 
 You only need **one** player. If you want a tested portable x64 build, use
 [VLC 3.0.24 for Windows](https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.7z)
 or [mpv x86_64 build afd386480](https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-x86_64-20261210-git-afd386480c.7z).
 Extract the 7z archive into a separate folder before choosing the player.
 
-| Choose | Controls | Tested in this alpha |
-| --- | --- | --- |
-| VLC 3.0.24, x86 or x64 · `vlc.exe` | View → CinemaMixer | Both builds, mixing, seeking and changing tracks |
-| MPC-HC 2.8.5 x64 · `mpc-hc64.exe` | Play → Filters → CinemaMixer | Mixed PCM on the second audio track |
-| mpv x64 · `mpv.exe` | Alt+M | Build afd386480, switching and seeking |
-| mpv.net 7.1.2.0 x64 · `mpvnet.exe` | Alt+M | Switching, shortcuts and seeking |
-| MPC-BE 1.9.3 x64 · `mpc-be64.exe` | Play → Filters → CinemaMixer | AC-3 via Windows Resampler DMO. Integer PCM can bypass mixing |
-| PotPlayer x64 · `PotPlayerMini64.exe` | Ctrl+Alt+M or the tray icon | 1.7.23172.0, stereo PCM. In-player page unverified |
-
-The automated playback checks used silent output. They establish whether
-the AI mix became active, not lip sync or listening quality. See adapter
-details for [VLC](players/vlc/README.md), [DirectShow](players/directshow/README.md)
-and [mpv / mpv.net](players/mpv/README.md).
-
-**Night** starts at 100% dialogue, 40% music and 25% effects. **Original**
-returns to the unprocessed soundtrack. In mpv and mpv.net, Alt+1/2 controls
-dialogue, Alt+3/4 music, Alt+5/6 effects, Alt+7 Night, Alt+8 speech only,
-Alt+9 equal levels and Alt+0 bypass. These shortcuts take priority while the
-extension is loaded.
+[Check the tested versions and limitations](docs/PLAYERS.md#tested-versions).
+The playback checks used silent output to confirm that the mix became active.
+Listening quality and lip sync still need a check on your hardware. Technical
+details are available for [VLC](players/vlc/README.md),
+[DirectShow](players/directshow/README.md) and [mpv / mpv.net](players/mpv/README.md).
 
 The installer, controls and playback notifications default to English.
 To use Russian, set `CINEMAMIXER_LANG=ru` before starting the installer
@@ -60,15 +81,12 @@ to disable either access method.
 
 ## Sync and playback status
 
-Press **Ctrl+Alt+M** during playback. The panel controls that session and
-contains three faders and a **Sync** section. You can also adjust timing inside the player.
+Press **Ctrl+Alt+M** during playback. Expand **Sync** if needed.
 
-| Player | Open timing controls |
-| --- | --- |
-| VLC | View → CinemaMixer → Sync → Slider. Refresh the Lua dialog to re-read a saved setting. |
-| MPC-HC / MPC-BE | Play → Filters → CinemaMixer → Sync |
-| PotPlayer | Ctrl+Alt+M → Sync |
-| mpv / mpv.net | Alt+S. Alt+minus / Alt+equals adjust by 10 ms, add Ctrl for 50 ms. Alt+Backspace resets. |
+![CinemaMixer with Sync open. The mix plays 50 ms earlier and the correction is saved.](docs/images/sync.png)
+
+*Example with test data. The bottom line shows both the playback state and
+the saved offset. [How to adjust timing in each player](docs/PLAYERS.md#sync).*
 
 The signed slider runs from −1000 to +1000 ms in 10 ms steps. Minus moves the
 mix earlier, plus later. If the voice arrives after lip movement, try −50 ms.
@@ -188,7 +206,7 @@ python -I -B .\tools\release.py
 Extract the ZIP from `dist` to run Setup. The GitHub Actions workflow compiles
 and tests without installing a player or downloading model weights. It produces
 a build artifact. Only the designated release commit on the upstream main
-branch can publish the first prerelease after the tests pass.
+branch can publish the prerelease after the tests pass.
 
 [MIT](LICENSE) covers CinemaMixer. Player and runtime terms are separate.
 Read [third-party notices](THIRD_PARTY.md) before redistribution.

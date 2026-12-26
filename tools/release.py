@@ -11,7 +11,11 @@ import install
 
 VERSION = install.VERSION
 NATIVE = {'bin/Setup.exe': 'Setup.exe'}
-DOCS = ['README.md', 'README.ru.md', 'LICENSE', 'THIRD_PARTY.md', 'CHANGELOG.md']
+DOCS = [
+    'README.md', 'README.ru.md', 'LICENSE', 'THIRD_PARTY.md', 'CHANGELOG.md',
+    'docs/PLAYERS.md', 'docs/images/mixer.png', 'docs/images/sync.png',
+    'docs/images/vlc-menu.png', 'docs/images/vlc.png', 'docs/images/mpv.png',
+]
 SCRIPTS = [
     'install.py', 'tools/runtime_files.py', 'players/directshow/settings.py',
     'runtime/bridge.py', 'runtime/core.py', 'runtime/decode.py', 'runtime/engine.py',
