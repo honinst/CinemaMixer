@@ -1,8 +1,12 @@
 # CinemaMixer
 
-Adjust dialogue, music and sound effects separately while you watch a movie.
-CinemaMixer runs on your Windows PC and processes a few seconds of audio
-at a time. It works with your usual player and leaves the movie file untouched.
+**Love Christopher Nolan’s movies but can’t make out what the characters are saying?**
+Do you turn up the volume only to get blasted by the sounds of battle or a monster’s roar?
+Then this plug-in is for you.
+
+CinemaMixer lets you adjust dialogue, music and sound effects separately
+while you watch. It processes a few seconds of audio at a time on your
+Windows PC and leaves the movie file untouched.
 
 **[Download CinemaMixer for Windows x64](https://github.com/honinst/CinemaMixer/releases/download/v0.1.0-alpha.5/CinemaMixer-Windows-x64-0.1.0-alpha.5.zip)** · [Where to find the mixer](#players) · [Build from source](#build-and-test) · [Russian guide](README.ru.md)
 
